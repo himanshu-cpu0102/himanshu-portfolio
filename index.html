@@ -1,362 +1,322 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Himanshu Soni | Digital Space</title>
-    <link rel="stylesheet" href="style.css">
-</head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Himanshu Soni — B.Tech in Artificial Intelligence & Data Science. Data analytics, BI dashboards, and clean web interfaces." />
+  <meta name="theme-color" content="#0f172a" />
+  <title>Himanshu Soni | AI & Data Science Portfolio</title>
 
+  <!-- Inter font (falls back to Segoe UI / system fonts offline) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./style.css" />
+</head>
 <body>
 
-    <!-- Main Dashboard -->
-    <div class="dashboard">
+  <!-- Reusable SVG icons (referenced with <use href="#id">) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-db" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/></symbol>
+      <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 16v-5"/><path d="M12 16V8"/><path d="M17 16v-9"/></symbol>
+      <symbol id="i-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></symbol>
+      <symbol id="i-film" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M7 4v16M17 4v16M2 9h5M2 15h5M17 9h5M17 15h5"/></symbol>
+      <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></symbol>
+      <symbol id="i-github" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65S8.93 17.38 9 18v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></symbol>
+      <symbol id="i-linkedin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+      <symbol id="i-send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></symbol>
+    </defs>
+  </svg>
 
-        <!-- Top Navigation -->
-        <header class="navbar">
+  <!-- ================= 1. NAVBAR ================= -->
+  <header class="navbar">
+    <nav class="container nav-inner" aria-label="Main navigation">
+      <a href="#home" class="brand">Himanshu<span>.</span></a>
 
-            <a href="#home" class="brand">
-                <span class="brand-icon">H.</span>
-                <span>HIMANSHU<span class="dot">.</span></span>
-            </a>
+      <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-links">
+        <svg class="icon"><use href="#i-menu"/></svg>
+      </button>
 
-            <nav class="nav-links">
-                <a href="#home" class="active">Home</a>
-                <a href="#about">About</a>
-                <a href="#skills">Skills</a>
-                <a href="#projects">Projects</a>
-                <a href="#contact">Contact</a>
-            </nav>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#home" class="active">Home</a></li>
+        <li><a href="#about">About Me</a></li>
+        <li><a href="#skills">My Skills</a></li>
+        <li><a href="#education">My Education</a></li>
+        <li><a href="#projects">My Projects</a></li>
+        <li><a href="#contact">Let's Connect</a></li>
+      </ul>
+    </nav>
+  </header>
 
-            <div class="nav-status">
-                <span class="status-dot"></span>
-                STUDENT
+  <main>
+
+    <!-- ================= 2. HERO ================= -->
+    <section id="home" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <span class="status-pill"><span class="status-dot"></span>Open to internships &amp; projects</span>
+          <h1>Hi, I'm <span class="accent">Himanshu Soni</span></h1>
+          <p class="hero-role">B.Tech in Artificial Intelligence &amp; Data Science</p>
+          <p class="hero-tagline">
+            I turn raw data into actionable insights, build interactive BI dashboards that make
+            numbers easy to read, and craft clean, fast web interfaces.
+          </p>
+          <div class="hero-ctas">
+            <a href="#projects" class="btn btn-primary">View Projects <svg class="icon"><use href="#i-arrow"/></svg></a>
+            <a href="#contact" class="btn btn-outline">Let's Connect</a>
+          </div>
+        </div>
+
+        <!-- Profile avatar placeholder: swap the "HS" for <img src="./img/profile.jpg" alt="Himanshu Soni"> -->
+        <div class="avatar-wrap">
+          <div class="avatar-ring">
+            <div class="avatar" role="img" aria-label="Profile photo placeholder for Himanshu Soni">HS</div>
+          </div>
+          <div class="query-chip" aria-hidden="true">
+            <span class="kw">SELECT</span> insights <span class="kw">FROM</span> data;
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 3. ABOUT ================= -->
+    <section id="about">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">// about_me</span>
+          <h2 class="section-title">About Me</h2>
+        </div>
+
+        <article class="card about-card reveal">
+          <div class="about-text">
+            <p>
+              I'm an <strong>Artificial Intelligence &amp; Data Science undergraduate</strong> who enjoys
+              finding the story hidden inside a dataset. I like cleaning messy data, writing SQL
+              that answers real business questions, and turning results into dashboards people actually use.
+            </p>
+            <p>
+              I'm drawn to <strong>problem-solving</strong> — whether that's working through Data Structures
+              &amp; Algorithms or figuring out the right KPI for a report. Outside of analytics, I spend time on
+              <strong>creative digital media and video editing</strong>, which shapes how I think about clear,
+              visual communication.
+            </p>
+          </div>
+
+          <dl class="fact-list">
+            <div class="fact"><dt class="fact-label">Focus</dt><dd class="fact-value">Data Analytics &amp; BI</dd></div>
+            <div class="fact"><dt class="fact-label">Degree</dt><dd class="fact-value">B.Tech — AI &amp; Data Science</dd></div>
+            <div class="fact"><dt class="fact-label">Location</dt><dd class="fact-value">Alwar, Rajasthan, India</dd></div>
+            <div class="fact"><dt class="fact-label">Beyond Data</dt><dd class="fact-value">Video Editing &amp; Content</dd></div>
+          </dl>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================= 4. SKILLS ================= -->
+    <section id="skills">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">// my_skills</span>
+          <h2 class="section-title">My Skills</h2>
+          <p class="section-sub">The tools I use to query, model, visualise, and present data.</p>
+        </div>
+
+        <div class="skills-grid">
+          <article class="card lift reveal">
+            <div class="skill-head">
+              <span class="icon-box"><svg class="icon"><use href="#i-db"/></svg></span>
+              <h3>Data &amp; Databases</h3>
             </div>
-
-        </header>
-
-
-        <!-- Hero Section -->
-        <main>
-
-            <section id="home" class="hero">
-
-                <div class="hero-left">
-
-                    <div class="eyebrow">
-                        <span class="status-dot"></span>
-                        WELCOME TO MY DIGITAL SPACE
-                    </div>
-
-                    <p class="intro">Hello, I'm</p>
-
-                    <h1>
-                        Himanshu
-                        <span>Soni.</span>
-                    </h1>
-
-                    <h2>
-                        Developer in Progress
-                        <span class="cursor">|</span>
-                    </h2>
-
-                    <p class="hero-description">
-                        A B.Tech student exploring the world of
-                        technology, programming and data science.
-                        Building ideas, learning concepts and
-                        creating something meaningful with code.
-                    </p>
-
-                    <div class="hero-buttons">
-                        <a href="#projects" class="primary-btn">
-                            Explore Projects ↗
-                        </a>
-
-                        <a href="#contact" class="secondary-btn">
-                            Let's Connect
-                        </a>
-                    </div>
-
-                    <div class="hero-meta">
-                        <div>
-                            <span class="meta-label">FOCUS</span>
-                            <strong>Technology & Coding</strong>
-                        </div>
-
-                        <div>
-                            <span class="meta-label">EDUCATION</span>
-                            <strong>B.Tech Student</strong>
-                        </div>
-                    </div>
-
-                </div>
-
-
-                <!-- Profile Card -->
-                <div class="hero-right">
-
-                    <div class="profile-card">
-
-                        <div class="card-top">
-                            <span>PROFILE_01</span>
-                            <span class="online">
-                                <span class="status-dot"></span>
-                                ACTIVE
-                            </span>
-                        </div>
-
-                        <div class="profile-image">
-                            <img src="profile.jpg"
-                                 alt="Himanshu Soni">
-                        </div>
-
-                        <h3>Himanshu Soni</h3>
-
-                        <p class="profile-role">
-                            B.Tech Student | Tech Enthusiast
-                        </p>
-
-                        <div class="profile-divider"></div>
-
-                        <div class="profile-info">
-                            <span>LOCATION</span>
-                            <strong>India</strong>
-                        </div>
-
-                        <div class="profile-info">
-                            <span>INTEREST</span>
-                            <strong>Programming & Data</strong>
-                        </div>
-
-                        <div class="profile-info">
-                            <span>STATUS</span>
-                            <strong class="cyan">Learning & Building</strong>
-                        </div>
-
-                        <div class="card-bottom">
-                            DIGITAL IDENTITY / 2026
-                        </div>
-
-                    </div>
-
-                    <div class="floating-tag">
-                        <span>⌘</span> CODE. CREATE. LEARN.
-                    </div>
-
-                </div>
-
-            </section>
-
-
-            <!-- About Section -->
-            <section id="about" class="content-section">
-
-                <div class="section-heading">
-                    <span>01 / INTRODUCTION</span>
-                    <h2>About <span>Me.</span></h2>
-                </div>
-
-                <div class="about-grid">
-
-                    <div class="about-card">
-                        <span class="card-number">01</span>
-                        <h3>Who Am I?</h3>
-
-                        <p>
-                            I'm Himanshu Soni, a B.Tech student
-                            at Modern Institute of Technology
-                            and Research Centre.
-
-                            I am interested in programming,
-                            technology and exploring the world
-                            of data science and artificial intelligence.
-                        </p>
-                    </div>
-
-                    <div class="about-card">
-                        <span class="card-number">02</span>
-                        <h3>My Mindset</h3>
-
-                        <p>
-                            I believe in continuous learning,
-                            solving problems and improving my
-                            technical knowledge through practical
-                            projects and creative ideas.
-                        </p>
-                    </div>
-
-                </div>
-
-            </section>
-
-
-            <!-- Skills Section -->
-            <section id="skills" class="content-section">
-
-                <div class="section-heading">
-                    <span>02 / TECHNICAL TOOLKIT</span>
-                    <h2>My <span>Skills.</span></h2>
-                </div>
-
-                <div class="skills-grid">
-
-                    <div class="skill-card">
-                        <span class="skill-icon">01</span>
-                        <h3>HTML</h3>
-                        <p>Web Structure</p>
-                    </div>
-
-                    <div class="skill-card">
-                        <span class="skill-icon">02</span>
-                        <h3>CSS</h3>
-                        <p>Web Styling</p>
-                    </div>
-
-                    <div class="skill-card">
-                        <span class="skill-icon">03</span>
-                        <h3>C++</h3>
-                        <p>Programming</p>
-                    </div>
-
-                    <div class="skill-card">
-                        <span class="skill-icon">04</span>
-                        <h3>C</h3>
-                        <p>Programming</p>
-                    </div>
-
-                    <div class="skill-card">
-                        <span class="skill-icon">05</span>
-                        <h3>JavaScript</h3>
-                        <p>Web Development</p>
-                    </div>
-
-                </div>
-
-            </section>
-
-
-            <!-- Education Section -->
-            <section class="content-section education">
-
-                <div class="section-heading">
-                    <span>03 / ACADEMIC JOURNEY</span>
-                    <h2>My <span>Education.</span></h2>
-                </div>
-
-                <div class="education-card">
-
-                    <div class="education-icon">ED</div>
-
-                    <div>
-                        <span class="meta-label">CURRENT EDUCATION</span>
-
-                        <h3>Bachelor of Technology (B.Tech)</h3>
-
-                        <p>
-                            Modern Institute of Technology
-                            and Research Centre
-                        </p>
-
-                        <span class="education-status">
-                            Currently Pursuing
-                        </span>
-                    </div>
-
-                </div>
-
-            </section>
-
-
-            <!-- Projects Section -->
-            <section id="projects" class="content-section">
-
-                <div class="section-heading">
-                    <span>04 / SELECTED WORK</span>
-                    <h2>My <span>Projects.</span></h2>
-                </div>
-
-                <div class="projects-grid">
-
-                    <div class="project-card">
-                        <span class="project-id">PROJECT / 01</span>
-                        <div class="project-symbol">&lt;/&gt;</div>
-
-                        <h3>Personal Portfolio</h3>
-
-                        <p>
-                            A personal digital space designed
-                            using HTML and CSS to showcase
-                            my profile and skills.
-                        </p>
-
-                        <div class="project-tech">
-                            HTML <span>•</span> CSS
-                        </div>
-                    </div>
-
-                    <div class="project-card">
-                        <span class="project-id">PROJECT / 02</span>
-                        <div class="project-symbol">{ }</div>
-
-                        <h3>Upcoming Project</h3>
-
-                        <p>
-                            A space reserved for my upcoming
-                            programming and technology projects.
-                        </p>
-
-                        <div class="project-tech">
-                            MORE COMING SOON
-                        </div>
-                    </div>
-
-                </div>
-
-            </section>
-
-
-            <!-- Contact Section -->
-            <section id="contact" class="content-section">
-
-                <div class="section-heading">
-                    <span>05 / GET IN TOUCH</span>
-                    <h2>Let's <span>Connect.</span></h2>
-                </div>
-
-                <div class="contact-card">
-
-                    <div>
-                        <h3>Have an idea?</h3>
-
-                        <p>
-                            Feel free to connect with me
-                            through email.
-                        </p>
-                    </div>
-
-                    <a href="mailto:himanshusoni10584@gmail.com"
-                       class="email-btn">
-                        Email Me ↗
-                    </a>
-
-                    <div class="email-address">
-                        himanshusoni10584@gmail.com
-                    </div>
-
-                </div>
-
-            </section>
-
-        </main>
-
-
-        <!-- Footer -->
-        <footer>
-            <p>© 2026 HIMANSHU SONI</p>
-            <p>DESIGNED WITH CODE & CREATIVITY.</p>
-        </footer>
-
+            <ul class="badges">
+              <li class="badge">SQL</li>
+              <li class="badge">PostgreSQL</li>
+              <li class="badge">pgAdmin</li>
+            </ul>
+          </article>
+
+          <article class="card lift reveal">
+            <div class="skill-head">
+              <span class="icon-box"><svg class="icon"><use href="#i-chart"/></svg></span>
+              <h3>BI &amp; Visualization</h3>
+            </div>
+            <ul class="badges">
+              <li class="badge">Power BI</li>
+              <li class="badge">Tableau</li>
+            </ul>
+          </article>
+
+          <article class="card lift reveal">
+            <div class="skill-head">
+              <span class="icon-box"><svg class="icon"><use href="#i-code"/></svg></span>
+              <h3>Programming &amp; Web</h3>
+            </div>
+            <ul class="badges">
+              <li class="badge">Data Structures &amp; Algorithms</li>
+              <li class="badge">HTML5</li>
+              <li class="badge">CSS3</li>
+            </ul>
+          </article>
+
+          <article class="card lift reveal">
+            <div class="skill-head">
+              <span class="icon-box"><svg class="icon"><use href="#i-film"/></svg></span>
+              <h3>Creative</h3>
+            </div>
+            <ul class="badges">
+              <li class="badge">Video Editing</li>
+              <li class="badge">Content Curation</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 5. EDUCATION ================= -->
+    <section id="education">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">// my_education</span>
+          <h2 class="section-title">My Education</h2>
+        </div>
+
+        <ol class="timeline">
+          <li class="timeline-item reveal">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <article class="card lift">
+              <div class="edu-top">
+                <h3 class="edu-degree">B.Tech in Artificial Intelligence &amp; Data Science</h3>
+                <!-- Update with your actual batch years -->
+                <span class="edu-period">Pursuing</span>
+              </div>
+              <p class="edu-school">Modern Institute of Technology &amp; Research Centre (MITRC)</p>
+              <p class="edu-meta">Alwar, Rajasthan · Affiliated with Bikaner Technical University (BTU)</p>
+              <p class="edu-desc">
+                Coursework spanning machine learning, database management, statistics, data structures &amp;
+                algorithms, and data visualisation.
+              </p>
+            </article>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ================= 6. PROJECTS ================= -->
+    <section id="projects">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">// my_projects</span>
+          <h2 class="section-title">My Projects</h2>
+          <p class="section-sub">Selected work in analytics, reporting, and front-end development.</p>
+        </div>
+
+        <div class="projects-grid">
+          <!-- Project 1 -->
+          <article class="card lift project-card reveal">
+            <div class="project-preview" aria-hidden="true">
+              <span class="bar" style="height:45%"></span>
+              <span class="bar" style="height:62%"></span>
+              <span class="bar" style="height:38%"></span>
+              <span class="bar hi" style="height:88%"></span>
+              <span class="bar" style="height:70%"></span>
+              <span class="bar" style="height:55%"></span>
+            </div>
+            <h3>Sales &amp; Revenue Analytics Dashboard</h3>
+            <p>Interactive dashboard tracking revenue, top products, and regional trends — SQL-prepared data that cuts manual reporting to a few clicks.</p>
+            <ul class="tags"><li class="tag">Power BI</li><li class="tag">SQL</li></ul>
+            <a href="#" class="details-link">View Details <svg class="icon"><use href="#i-arrow"/></svg></a>
+          </article>
+
+          <!-- Project 2 -->
+          <article class="card lift project-card reveal">
+            <div class="project-preview kpi" aria-hidden="true">
+              <div class="kpi-row"><span class="kpi-tile hi"></span><span class="kpi-tile"></span><span class="kpi-tile"></span></div>
+              <div class="kpi-line"></div>
+            </div>
+            <h3>Multi-Page Executive KPI Report</h3>
+            <p>A multi-page Tableau report with a clean data model, giving leadership a single view of KPIs with drill-downs by period and segment.</p>
+            <ul class="tags"><li class="tag">Tableau</li><li class="tag">Data Modeling</li></ul>
+            <a href="#" class="details-link">View Details <svg class="icon"><use href="#i-arrow"/></svg></a>
+          </article>
+
+          <!-- Project 3 -->
+          <article class="card lift project-card reveal">
+            <div class="project-preview web" aria-hidden="true">
+              <span class="web-bar short"></span>
+              <span class="web-bar mid"></span>
+              <div class="web-cards"><span></span><span></span><span></span></div>
+            </div>
+            <h3>Dark-Theme Personal Portfolio Dashboard</h3>
+            <p>This responsive portfolio — semantic HTML and modern CSS Grid/Flexbox, built to load fast and read clearly on every screen.</p>
+            <ul class="tags"><li class="tag">HTML5</li><li class="tag">CSS3</li></ul>
+            <a href="#" class="details-link">View Details <svg class="icon"><use href="#i-arrow"/></svg></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 7. CONTACT ================= -->
+    <section id="contact">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">// lets_connect</span>
+          <h2 class="section-title">Let's Connect</h2>
+        </div>
+
+        <div class="card contact-card reveal">
+          <div class="contact-info">
+            <h3>Have a project, internship, or data question?</h3>
+            <p>I'm always happy to chat about analytics, dashboards, or collaboration. Reach out directly or drop a message.</p>
+
+            <!-- Replace the href values with your real links -->
+            <div class="quick-actions">
+              <a href="mailto:himanshu.soni@example.com" class="quick-btn">
+                <svg class="icon"><use href="#i-mail"/></svg>
+                <span class="quick-btn-text"><span class="quick-btn-label">Email</span><span class="quick-btn-value">himanshu.soni@example.com</span></span>
+              </a>
+              <a href="https://github.com/" target="_blank" rel="noopener noreferrer" class="quick-btn">
+                <svg class="icon"><use href="#i-github"/></svg>
+                <span class="quick-btn-text"><span class="quick-btn-label">GitHub</span><span class="quick-btn-value">github.com/himanshusoni</span></span>
+              </a>
+              <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" class="quick-btn">
+                <svg class="icon"><use href="#i-linkedin"/></svg>
+                <span class="quick-btn-text"><span class="quick-btn-label">LinkedIn</span><span class="quick-btn-value">linkedin.com/in/himanshusoni</span></span>
+              </a>
+            </div>
+          </div>
+
+          <form id="contact-form" class="contact-form" novalidate>
+            <div class="field">
+              <label for="name">Name</label>
+              <input id="name" name="name" type="text" autocomplete="name" placeholder="Your name" required />
+            </div>
+            <div class="field">
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required />
+            </div>
+            <div class="field">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" placeholder="Tell me a bit about what you have in mind..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Send Message <svg class="icon"><use href="#i-send"/></svg></button>
+            <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <a href="#home" class="brand">Himanshu<span>.</span></a>
+      <p>&copy; <span id="year"></span> Himanshu Soni. Built with HTML, CSS &amp; JavaScript.</p>
     </div>
+  </footer>
 
+  <script src="./script.js"></script>
 </body>
 </html>
