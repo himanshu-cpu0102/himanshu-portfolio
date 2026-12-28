@@ -7,7 +7,7 @@
    ========================================================== */
 
 // Change this to your real email address.
-const CONTACT_EMAIL = "himanshu.soni@example.com";
+const CONTACT_EMAIL = "himanshusoni10584@gmail.com";
 
 document.addEventListener("DOMContentLoaded", () => {
   /* ---------- 1. Mobile menu ---------- */
