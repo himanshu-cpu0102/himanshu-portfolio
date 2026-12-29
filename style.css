@@ -486,3 +486,33 @@ section { padding: 96px 0; }
   .timeline-dot { left: -28px; }
   .timeline::before { left: 9px; }
 }
+.hero-photo {
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #38d9ff;
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.5);
+  display: block;
+}
+.gmail-icon {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+.quick-btn .gmail-icon {
+    display: inline-block !important;
+    width: 24px !important;
+    height: 24px !important;
+    min-width: 24px;
+    flex-shrink: 0;
+    opacity: 1 !important;
+    visibility: visible !important;
+    overflow: visible;
+}
+
+.quick-btn .gmail-icon path {
+    fill: none;
+    stroke: #EA4335;
+    stroke-width: 2.5px;
+}
